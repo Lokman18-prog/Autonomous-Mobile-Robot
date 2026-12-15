@@ -1,19 +1,26 @@
-# Lab overview
-
-USF · CDA 4621 — Control of Mobile Robots
+# Lab guide
 
 ## Lab 1 — Motion control
 
-The robot followed geometric paths using feedback from its sensors. My work focused on circular trajectories in both directions. My teammate worked on the rectangular and triangular paths.
+
+The circular-motion controller computes different wheel speeds for the inner and outer wheels and accumulates heading changes to stop near a full turn. My contribution focused on clockwise and counterclockwise circles. The rectangle and triangle were my teammate's work and are not included as portfolio implementations.
 
 ## Lab 2 — Feedback control
 
-The team project explored PID-based motion control. My teammate led the implementation of this lab.
 
-## Lab 3 — Autonomous navigation
+The team exercise used LiDAR, encoder and compass PID routines. My teammate led this lab. The included sequence is provided for context and uses the historical controller's gains.
 
-I worked on the Bug 0 navigation behavior, combining camera-based goal detection with LiDAR observations to navigate around obstacles.
+## Lab 3 — Bug 0
 
-## Lab 4 — Localization
 
-I worked on Task 1, using distances to known landmarks to estimate the robot’s position through trilateration and determine its grid cell.
+Goal seeking uses camera landmark detection and forward LiDAR readings. Wall following uses side-range feedback and switches back to goal seeking when the landmark is detected. The driver supports left and right wall selection.
+
+## Lab 4 — Task 1 localization
+
+
+Three measured landmark distances are used to estimate an (x, y) position by trilateration. The position is mapped to a cell in a 4 × 4 grid. The standalone script includes a synthetic offline example, stationary diagnostics and an opt-in physical search. Task 2 is outside my claimed contribution.
+
+## Validation
+
+
+The supplied files are historical versions. The physical robot was not rerun while assembling this portfolio. The offline unit tests check geometry using synthetic distances, not sensor accuracy or hardware performance.
